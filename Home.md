@@ -1,6 +1,6 @@
 Welcome!
 
-Many thanks to the author(s) of the WS3000 driver.
+Many thanks to the author(s) of the WS3000 driver for weewx.
 
 These are my notes on how I got WeeWx and the driver adapted to monitor the Cape Cod Curling Club.
 
@@ -11,8 +11,30 @@ And a Raspberry Pi Zero W
 Take the Raspberry Pi Zero W.
 1. Write a microSD card with RPi OS 32 bit, which is a variant of Debian.  For this i used teh Raspberry Pi imager:  https://github.com/m-martini/WS-3000_WeeWx.git
 
-2. next you will install weewx and a special driver for the ws3000
+2. Plug the card into your Pi and boot it.
+
+3. update things:
+   `sudo apt-get update`
+   `sudo apt-get upgrade`
+
+3. Install some prerequisites with sudo apt-get install _packages_, where _packages_ are:
+   - nginx, a low impact web server (others may prefer apache2)
+   - python-config-obj, python-cheetah, python-serial, python-usb, python-pil, sqlite
+   - ntp because the clock on the ws3000 is not reliable
+
+4. next you will install weewx
    - install weewx per these instructions, and when you are to select the weather station, choose "simulator":  http://weewx.com/docs/debian.htm
+   - check to see if things are in order
+     - see if the web page comes up on another machine on your network at http://192.168.1.6/weewx (substitute the ip for your Raspberry Pi)
+     - see if weewx service is running with `service --status-all`
+     - monitor the system log with `sudo tail -f /var/log/syslog`
+
+5. install the driver for the ws3000 
+   - the original is here: https://github.com/hublol/WS-3000_WeeWx, the general concepts for install are sounds, however I had to deviate from it a bit on some details:
+     - the weewx utilities are in /etc/weewx/scripts
+     - the extensions still go into /usr/share/weewx/user
+
+When I know this is reliable I will put the programs here.
 
 References:
 - this thread made is possible for me to use weewx:  https://groups.google.com/g/weewx-user/c/qDe-El03C2k
