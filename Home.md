@@ -35,6 +35,7 @@ Take the Raspberry Pi Zero W.
      - the extensions still go into /usr/share/weewx/user
 
 6. modify the "skins" for the 8 sensors
+   - TODO get F and % on the plots (just shows % for units)
 
 7. TODO - copy the database to an ftp directory on a regular basis (chron? or Weewx hack?)
    - the database is here:  /var/lib/weewx/
