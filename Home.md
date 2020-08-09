@@ -9,7 +9,7 @@ https://www.ambientweather.com/amws3000x5.html
 And a Raspberry Pi Zero W
 
 Take the Raspberry Pi Zero W.
-1. Write a microSD card with RPi OS 32 bit, which is a variant of Debian.  For this i used teh Raspberry Pi imager:  https://github.com/m-martini/WS-3000_WeeWx.git
+1. Write a microSD card with RPi OS 32 bit, which is a variant of Debian.  For this i used teh Raspberry Pi imager:  https://www.raspberrypi.org/blog/raspberry-pi-imager-imaging-utility/
 
 2. Plug the card into your Pi and boot it.
 
@@ -23,7 +23,7 @@ Take the Raspberry Pi Zero W.
    - ntp because the clock on the ws3000 is not reliable
 
 4. next you will install weewx
-   - install weewx per these instructions, and when you are to select the weather station, choose "simulator":  http://weewx.com/docs/debian.htm
+   - install weewx per these instructions:  http://weewx.com/docs/debian.htm, and when you are to select the weather station, choose "simulator". 
    - check to see if things are in order
      - see if the web page comes up on another machine on your network at http://192.168.1.6/weewx (substitute the ip for your Raspberry Pi)
      - see if weewx service is running with `service --status-all`
@@ -34,7 +34,9 @@ Take the Raspberry Pi Zero W.
      - the weewx utilities are in /etc/weewx/scripts
      - the extensions still go into /usr/share/weewx/user
 
-When I know this is reliable I will put the programs here.
+6. modify the "skins" for the 8 sensors
+
+When I know this is reliable I will put the updated code and skins here.
 
 References:
 - this thread made is possible for me to use weewx:  https://groups.google.com/g/weewx-user/c/qDe-El03C2k
