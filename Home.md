@@ -36,6 +36,15 @@ Take the Raspberry Pi Zero W.
 
 6. modify the "skins" for the 8 sensors
 
+7. TODO - copy the database to an ftp directory on a regular basis (chron? or Weewx hack?)
+   - the database is here:  /var/lib/weewx/
+   - enable ftp
+
+8. TODO - Get rid of things on Pi that aren't needed and take power
+   - bluetooth
+
+9. TODO - Enable ssh properly so one can go in headless for maintenance.
+
 When I know this is reliable I will put the updated code and skins here.
 
 References:
