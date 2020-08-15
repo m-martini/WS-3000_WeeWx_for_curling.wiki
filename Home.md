@@ -1,8 +1,8 @@
 Welcome!
 
-Many thanks to the author(s) of the WS3000 driver for weewx.
+Many thanks to the author(s) of the WS3000 driver (https://github.com/hublol/WS-3000_WeeWx) and for weewx (https://github.com/weewx/weewx).
 
-These are my notes on how I got WeeWx and the driver adapted to monitor the Cape Cod Curling Club.
+These are my notes on how I got WeeWx and the driver adapted to monitor the Cape Cod Curling Club ice shed conditions.
 
 Buy one of these:
 https://www.ambientweather.com/amws3000x5.html
