@@ -29,8 +29,10 @@ Take the Raspberry Pi Zero W.
      - see if weewx service is running with `service --status-all`
      - monitor the system log with `sudo tail -f /var/log/syslog`
 
-5. install the driver for the ws3000 
+5. Install the driver for the ws3000 
    - the original is here: https://github.com/hublol/WS-3000_WeeWx, the general concepts for install are sounds, however I had to deviate from it a bit on some details:
+     - use nginx instead of apache2
+     - use the other python packages in step 3 above, some supersede those recommended int he ws3000 driver installation.
      - the weewx utilities are in /etc/weewx/scripts
      - the extensions still go into /usr/share/weewx/user
 
