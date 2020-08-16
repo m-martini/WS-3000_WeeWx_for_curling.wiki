@@ -49,17 +49,17 @@ Take the Raspberry Pi Zero W.
 8. copy the database and reports to an external ftp directory on a regular basis (chron? or Weewx hack?)
    - enable sftp to run securely in a script:
       - set up a key pair for the remote server, copy your key there or visa versa
-      - ssh-agent is necessary, and for that one need to ssh-add your keys to the agent.  At the shell prompt, run the following:
-```
-eval "$(ssh-agent)" 
-ssh-add path-to-your-key-files
-```
+      - ssh-agent is necessary, and for that one need to ssh-add your keys to the agent.       At the shell prompt, run the following:
+        ```
+        eval "$(ssh-agent)" 
+        ssh-add path-to-your-key-files
+        ```
    - automate the process with cron
       - https://www.raspberrypi.org/documentation/linux/usage/cron.md
    - the database is here:  /var/lib/weewx/
    - enable ftp
 
-9. TODO - Get rid of things on Pi that aren't needed, harden it, and reduce power
+10. TODO - Get rid of things on Pi that aren't needed, harden it, and reduce power
    - bluetooth
    - chrome
 
