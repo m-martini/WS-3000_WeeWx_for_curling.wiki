@@ -45,6 +45,7 @@ Take the Raspberry Pi Zero W.
    - to see your changes for longer time periods, run wee_reports to regenerate all reports
 
 7. set the RPi up to run headless on a wireless network via ssh
+   - give the Raspberry Pi a name, I used iceshed
    - enable ssh
       - https://www.raspberrypi.org/documentation/remote-access/ssh/README.md
    - make sure your network credentials are known in the right place
@@ -52,6 +53,7 @@ Take the Raspberry Pi Zero W.
       - https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
       - to prioritize networks, add `priority=1` to the set up for the preferred network in `/etc/wpa_supplicant/wpa_supplicant.conf` 
       - Note that I was unable to connect to a hidden SSID
+      - Note that once this was set up, from the internal network, I was able to get the web page by going to `http://iceshed/weewx/`
 
 8. copy the database and reports to an external ftp directory on a regular basis (chron? or Weewx hack?)
    - enable sftp to run securely in a script:
