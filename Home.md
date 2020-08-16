@@ -43,8 +43,10 @@ Take the Raspberry Pi Zero W.
 7. set the RPi up to run headless via ssh
    - enable ssh
       - https://www.raspberrypi.org/documentation/remote-access/ssh/README.md
-   - TODO make sure your network credentials are known in the right place
+   - make sure your network credentials are known in the right place
       - https://www.raspberrypi.org/documentation/configuration/wireless/headless.md
+      - https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
+      - to prioritize networks, add `priority=1` to the set up for the preferred network
 
 8. copy the database and reports to an external ftp directory on a regular basis (chron? or Weewx hack?)
    - enable sftp to run securely in a script:
