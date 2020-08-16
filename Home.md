@@ -62,7 +62,10 @@ Take the Raspberry Pi Zero W.
    - the database is here:  /var/lib/weewx/
    - enable ftp
 
-10. TODO - Get rid of things on Pi that aren't needed, harden it, and reduce power
+10. If you got this far - make a backup of your Raspberry Pi's microSD card and label it!
+   - win32 disk imager (https://win32diskimager.org/) is a great tool for this and easier than dd 
+
+11. TODO - Get rid of things on Pi that aren't needed, harden it, and reduce power
    - bluetooth
    - chrome
 
