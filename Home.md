@@ -37,6 +37,7 @@ Take the Raspberry Pi Zero W.
      - the extensions still go into /usr/share/weewx/user
 
 6. modify the "skins" for the 8 sensors: https://github.com/m-martini/WS-3000_WeeWx/tree/master/CurlingSkinFromSeasons
+   - the skins directory is here: /etc/weewx/skins
    - still in beta, being tested at home
    - TODO get F and % on the plots (just shows % for units)
 
