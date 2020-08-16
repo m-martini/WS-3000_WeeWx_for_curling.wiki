@@ -44,7 +44,7 @@ Take the Raspberry Pi Zero W.
    - TODO get F and % on the plots (just shows one unit, whichever plot is listed last in weewx.conf)
    - to see your changes for longer time periods, run wee_reports to regenerate all reports
 
-7. set the RPi up to run headless via ssh
+7. set the RPi up to run headless on a wireless network via ssh
    - enable ssh
       - https://www.raspberrypi.org/documentation/remote-access/ssh/README.md
    - make sure your network credentials are known in the right place
