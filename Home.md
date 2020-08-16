@@ -11,7 +11,7 @@ And a Raspberry Pi Zero W
 Take the Raspberry Pi Zero W.
 1. Write a microSD card with RPi OS 32 bit, which is a variant of Debian.  For this i used teh Raspberry Pi imager:  https://www.raspberrypi.org/blog/raspberry-pi-imager-imaging-utility/
 
-2. Plug the card into your Pi and boot it.
+2. Plug the card into your Pi and boot it (you'll need a monitor, keyboard and mouse)
 
 3. update things:
    `sudo apt-get update`
@@ -21,6 +21,7 @@ Take the Raspberry Pi Zero W.
    - nginx, a low impact web server (others may prefer apache2)
    - python-config-obj, python-cheetah, python-serial, python-usb, python-pil, sqlite
    - ntp because the clock on the ws3000 is not reliable
+   - a shutdown and startup switch - a jumper on gpio 5&6 (pin 1 is at the uSD card end) per https://www.sensorsiot.org/raspberry-pi-tricks/
 
 4. next you will install weewx
    - install weewx per these instructions:  http://weewx.com/docs/debian.htm, and when you are to select the weather station, choose "simulator". 
