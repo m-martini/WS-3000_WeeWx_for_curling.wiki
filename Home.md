@@ -50,7 +50,8 @@ Take the Raspberry Pi Zero W.
    - make sure your network credentials are known in the right place
       - https://www.raspberrypi.org/documentation/configuration/wireless/headless.md
       - https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
-      - to prioritize networks, add `priority=1` to the set up for the preferred network in `/etc/wpa_supplicant/wpa_supplicant.conf` did not work for me, I could only have one wireless network defined
+      - to prioritize networks, add `priority=1` to the set up for the preferred network in `/etc/wpa_supplicant/wpa_supplicant.conf` 
+      - Note that I was unable to connect to a hidden SSID
 
 8. copy the database and reports to an external ftp directory on a regular basis (chron? or Weewx hack?)
    - enable sftp to run securely in a script:
