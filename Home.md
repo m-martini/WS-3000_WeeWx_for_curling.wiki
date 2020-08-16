@@ -36,17 +36,18 @@ Take the Raspberry Pi Zero W.
      - the weewx utilities are in /etc/weewx/scripts
      - the extensions still go into /usr/share/weewx/user
 
-6. modify the "skins" for the 8 sensors
+6. modify the "skins" for the 8 sensors: https://github.com/m-martini/WS-3000_WeeWx/tree/master/CurlingSkinFromSeasons
+   - still in beta, being tested at home
    - TODO get F and % on the plots (just shows % for units)
 
-7. TODO - copy the database to an ftp directory on a regular basis (chron? or Weewx hack?)
+7. set the RPi up to run headless via ssh
+
+7. TODO - copy the database and reports to an external ftp directory on a regular basis (chron? or Weewx hack?)
    - the database is here:  /var/lib/weewx/
    - enable ftp
 
-8. TODO - Get rid of things on Pi that aren't needed and take power
+8. TODO - Get rid of things on Pi that aren't needed, harden it and reduce power
    - bluetooth
-
-9. TODO - Enable ssh properly so one can go in headless for maintenance.
 
 When I know this is reliable I will put the updated code and skins here.
 
