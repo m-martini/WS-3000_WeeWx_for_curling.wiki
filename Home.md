@@ -68,10 +68,23 @@ Take the Raspberry Pi Zero W.
    - automate the process with expect and cron
       - https://stackoverflow.com/questions/4857702/how-to-provide-password-to-a-command-that-prompts-for-one-in-bash
       - https://www.raspberrypi.org/documentation/linux/usage/cron.md
-   - the database is here:  `/var/lib/weewx/` and I have been uploading it with the web pages.  It's SQLite, and you can look at it with DB browser for SQLite: `https://sqlitebrowser.org/`
+   - the database is here:  `/var/lib/weewx/` and I have been uploading it with the web pages.  It's SQLite, and you can look at it with DB browser for SQLite: https://sqlitebrowser.org/
+
+9.  Enable access using the console.
+
+10. Limit the growth of the system log - because one wants this to run unattended for a very long time.
+    - use logrotate with the following added to `/etc/logrotate.conf`
+```
+"/var/log/syslog" {
+    rotate 5
+    weekly
+    missingok
+    notifempty
+}
+```
 
 
-10. If you got this far - make a backup of your Raspberry Pi's microSD card and label it!
+XX. If you got this far - make a backup of your Raspberry Pi's microSD card and label it!
    - win32 disk imager (https://win32diskimager.org/) is a great tool for this and easier than dd, download at https://sourceforge.net/projects/win32diskimager/files/
    - how to:  https://www.crackedconsole.com/2019/03/17/backing-up-and-cloning-your-raspberry-pi-sd-card-in-windows/
    - for copying an SD card, yes, read only allocated partitions should be checked 
