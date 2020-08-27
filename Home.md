@@ -73,7 +73,7 @@ Take the Raspberry Pi Zero W.
 9.  Enable access using the console.
 
 10. Limit the growth of the system log - because one wants this to run unattended for a very long time.
-    - use logrotate with the following added to `/etc/logrotate.conf`
+    - use logrotate with the following added to `/etc/logrotate.conf`, add to crontab.
 ```
 "/var/log/syslog" {
     rotate 5
@@ -82,7 +82,6 @@ Take the Raspberry Pi Zero W.
     notifempty
 }
 ```
-    - added to run daily in crontab
 
 XX. If you got this far - make a backup of your Raspberry Pi's microSD card and label it!
    - win32 disk imager (https://win32diskimager.org/) is a great tool for this and easier than dd, download at https://sourceforge.net/projects/win32diskimager/files/
