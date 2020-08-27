@@ -82,7 +82,7 @@ Take the Raspberry Pi Zero W.
     notifempty
 }
 ```
-
+    - added to run daily in crontab
 
 XX. If you got this far - make a backup of your Raspberry Pi's microSD card and label it!
    - win32 disk imager (https://win32diskimager.org/) is a great tool for this and easier than dd, download at https://sourceforge.net/projects/win32diskimager/files/
