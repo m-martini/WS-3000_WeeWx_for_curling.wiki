@@ -55,7 +55,7 @@ Take the Raspberry Pi Zero W.
       - Note that I was unable to connect to a hidden SSID
       - Note that once this was set up, from the internal network, I was able to get the web page by going to `http://iceshed/weewx/`
 
-8. copy the database and reports to an external ftp directory on a regular basis (chron? or Weewx hack?)
+8. copy the database and reports to an external ftp directory 
    - enable sftp to run securely in a script:
       - set up a key pair for the remote server, copy your key there or visa versa
       - make sure the directory structure is the same (I'm not using mkdir in my script, so I add the font and NOAA directories so recursive (-r) works)
@@ -65,10 +65,11 @@ Take the Raspberry Pi Zero W.
         ssh-add path-to-your-key-files
         ```
       - and - this still prompts for a password, when ever this is a new shell (e.g. in cron, so cron will fail) 
-   - automate the process with cron
+   - automate the process with expect and cron
+      - https://stackoverflow.com/questions/4857702/how-to-provide-password-to-a-command-that-prompts-for-one-in-bash
       - https://www.raspberrypi.org/documentation/linux/usage/cron.md
-   - the database is here:  /var/lib/weewx/
-   - enable ftp
+   - the database is here:  `/var/lib/weewx/` and I have been uploading it with the web pages.  It's SQLite, and you can look at it with DB browser for SQLite: `https://sqlitebrowser.org/`
+
 
 10. If you got this far - make a backup of your Raspberry Pi's microSD card and label it!
    - win32 disk imager (https://win32diskimager.org/) is a great tool for this and easier than dd, download at https://sourceforge.net/projects/win32diskimager/files/
