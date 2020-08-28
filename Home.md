@@ -71,6 +71,9 @@ Take the Raspberry Pi Zero W.
    - the database is here:  `/var/lib/weewx/` and I have been uploading it with the web pages.  It's SQLite, and you can look at it with DB browser for SQLite: https://sqlitebrowser.org/
 
 9.  Enable access using the console.
+    - enable serial in raspi-config
+    - use a console cable (USB to RS232 converter https://www.adafruit.com/product/954) on UART0
+    - I had a very old console cable from adafruit, and it was not compatible with windows.  Worked on linux!  There for a terminal program I used gtkterm, 115200 baud, /dev/ttyUSB0, no flow control
 
 10. Limit the growth of the system log - because one wants this to run unattended for a very long time.
     - use logrotate with the following added to `/etc/logrotate.conf`, add to crontab.
