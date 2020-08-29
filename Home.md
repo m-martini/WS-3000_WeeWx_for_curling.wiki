@@ -40,8 +40,6 @@ Take the Raspberry Pi Zero W.
 6. modify the "skins" for the 8 sensors: https://github.com/m-martini/WS-3000_WeeWx/tree/master/CurlingSkinFromSeasons
    - the skins directory is here: /etc/weewx/skins
    - if that's not enough, and you have to modify the python, it is here: /usr/share/weewx
-   - still in beta, being tested at home
-   - TODO get F and % on the plots (just shows one unit, whichever plot is listed last in weewx.conf)
    - to see your changes for longer time periods, run wee_reports to regenerate all reports
 
 7. set the RPi up to run headless on a wireless network via ssh
