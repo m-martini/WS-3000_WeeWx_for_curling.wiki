@@ -39,12 +39,12 @@ Take the Raspberry Pi Zero W.  If you do not know linux or anything about raspbe
      - use nginx instead of apache2
      - use the other python packages in step 3 above, some supersede those recommended in the ws3000 driver installation.
      - the directory structure in the installation instructions may be different on your Pi, for me they are:
-         - the weewx utilities are in /usr/share/weewx
-         - the extensions go into /usr/share/weewx/user
+         - the weewx utilities are in `/usr/share/weewx`
+         - the extensions go into `/usr/share/weewx/user`
 
 6. Modify the "skins" (the html code) to accommodate the 8 sensors: 
    - My version is here:  https://github.com/m-martini/WS-3000_WeeWx/tree/master/CurlingSkinFromSeasons
-   - the skins directory on the Pi is here: /etc/weewx/skins
+   - the skins directory on the Pi is here: `/etc/weewx/skins`
    - read the [weewx customization guide](http://www.weewx.com/docs/customizing.htm)
    - to see your changes for longer time periods, run wee_reports to regenerate all reports
 
