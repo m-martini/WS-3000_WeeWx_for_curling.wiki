@@ -15,11 +15,11 @@ Take the Raspberry Pi Zero W.  If you do not know Linux or anything about Raspbe
 1. Write a microSD card with RPi OS 32 bit, which is a variant of Debian.  For this I used the 
 [Raspberry Pi imager](https://www.raspberrypi.org/blog/raspberry-pi-imager-imaging-utility/)
 
-2. Plug the card into your Pi and boot it with the monitor, keyboard and mouse (unless you manage to go headless, see below).
+2. Plug the card into your Pi and boot it with the monitor, keyboard and mouse (unless you manage to go headless, see below).  Open a terminal.
 
-3. Update things:
-   `sudo apt-get update`
-   `sudo apt-get upgrade`
+3. Update things, execute:
+   - `sudo apt-get update`
+   - `sudo apt-get upgrade`
 
 3. Install some prerequisites with `sudo apt-get install _packages_`, where "_packages_" are:
    - nginx, a low impact web server (others may prefer apache2)
