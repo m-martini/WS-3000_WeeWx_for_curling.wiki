@@ -11,7 +11,7 @@ The part list:
 * a USB hub [with ethernet](https://www.adafruit.com/product/2992) and an ethernet cable.  One cannot always rely on wireless.
 * a monitor with HDMI input and cable, USB keyboard and USB mouse
 
-Take the Raspberry Pi Zero W.  If you do not know linux or anything about raspberry pis, stop here and go learn.  This is a good resource:  https://www.raspberrypi.org/help/
+Take the Raspberry Pi Zero W.  If you do not know Linux or anything about Raspberry Pis, stop here and go learn.  This is a good resource:  https://www.raspberrypi.org/help/
 1. Write a microSD card with RPi OS 32 bit, which is a variant of Debian.  For this I used the 
 [Raspberry Pi imager](https://www.raspberrypi.org/blog/raspberry-pi-imager-imaging-utility/)
 
