@@ -1,77 +1,79 @@
 Welcome!
 
-Many thanks to the author(s) of the WS3000 driver (https://github.com/hublol/WS-3000_WeeWx) and for weewx (https://github.com/weewx/weewx).
+These are my notes on how I got WeeWx and a third party driver adapted to monitor ice shed conditions at the [Cape Cod Curling Club](https://capecodcurling.org/).  Weewx is a wonderful package that will ingest data from a variety of weather stations, prepare reports for html, upload the data to various web services and more.
 
-These are my notes on how I got WeeWx and the driver adapted to monitor the Cape Cod Curling Club ice shed conditions.
+Many thanks to the author(s) of the [WS3000 driver](https://github.com/hublol/WS-3000_WeeWx) and for [weewx](https://github.com/weewx/weewx).
 
-Buy one of these:
-https://www.ambientweather.com/amws3000x5.html
-And a Raspberry Pi Zero W
+The part list:
+    - [Ambient Weather WS-3000-X5 Wireless Thermo-Hygrometer with Logging, Graphing, Alarming, Radio Controlled Clock with 5 Remote Sensors](https://www.ambientweather.com/amws3000x5.html)
+    - a [Raspberry Pi Zero W starter kit](https://www.adafruit.com/product/3411), and don't worry, you don't need to solder in the headers, the kits just gives you all you need at a nice price point.
+    - a micro SD card, 32 GB would be good, you want [speed class 10](https://www.tomshardware.com/best-picks/raspberry-pi-microsd-cards) (fast)
+    - a USB hub [with ethernet](https://www.adafruit.com/product/2992) and an ethernet cable.  One cannot always rely on wireless.
+    - a monitor with HDMI input and cable, USB keyboard and USB mouse
 
-Take the Raspberry Pi Zero W.
-1. Write a microSD card with RPi OS 32 bit, which is a variant of Debian.  For this i used teh Raspberry Pi imager:  https://www.raspberrypi.org/blog/raspberry-pi-imager-imaging-utility/
+Take the Raspberry Pi Zero W.  If you do not know linux or anything about raspberry pis, stop here and go learn.  This is a good resource:  https://www.raspberrypi.org/help/
+1. Write a microSD card with RPi OS 32 bit, which is a variant of Debian.  For this I used the 
+[Raspberry Pi imager](https://www.raspberrypi.org/blog/raspberry-pi-imager-imaging-utility/)
 
-2. Plug the card into your Pi and boot it (you'll need a monitor, keyboard and mouse)
+2. Plug the card into your Pi and boot it with the monitor, keyboard and mouse (unless you manage to go headless, see below).
 
-3. update things:
+3. Update things:
    `sudo apt-get update`
    `sudo apt-get upgrade`
 
-3. Install some prerequisites with sudo apt-get install _packages_, where _packages_ are:
+3. Install some prerequisites with `sudo apt-get install _packages_`, where "_packages_" are:
    - nginx, a low impact web server (others may prefer apache2)
    - python-config-obj, python-cheetah, python-serial, python-usb, python-pil, sqlite
    - ntp because the clock on the ws3000 is not reliable
-   - a shutdown and startup switch - a jumper on gpio 5&6 (pin 1 is at the uSD card end) per https://www.sensorsiot.org/raspberry-pi-tricks/
+   - a shutdown and startup switch.  A short [breadboarding wire](https://www.adafruit.com/product/153) will work if you have a steady hand.  This is the only reason to solder something to the board.  A jumper on GPIO 5&6 (pin 1 is at the uSD card end) with do an organized shutdown if you need to.  See: https://www.sensorsiot.org/raspberry-pi-tricks/
 
-4. next you will install weewx
-   - install weewx per these instructions:  http://weewx.com/docs/debian.htm, and when you are to select the weather station, choose "simulator". 
+4. Install weewx
+   - per the weewx installation [instructions](http://weewx.com/docs/debian.htm), and when you are to select the weather station, choose "simulator", which will allow us to test the software by itself.
    - check to see if things are in order
-     - see if the web page comes up on another machine on your network at http://192.168.1.6/weewx (substitute the ip for your Raspberry Pi)
      - see if weewx service is running with `service --status-all`
+     - were any web pages created?  Do `ls /var/www/html/weewx` on the Pi or, the raspberry pi will appear on your network under the name "raspberrypi".  You can try `http://raspberrypi/weewx` on another computer.  If that doesn't work, identify the Pi's IP address with the `ifconfig` command, and try `http://###.###.###.###/weewx`
      - monitor the system log with `sudo tail -f /var/log/syslog`
 
-5. Install the driver for the ws3000 
-   - the original is here: https://github.com/hublol/WS-3000_WeeWx, I had to deviate from the install proceedure a bit on some details, and I had to fix some random strings inserted in the code that caused it to fail:
+5. Install the driver for the WS3000, from my gitub site https://github.com/m-martini/WS-3000_WeeWx, with the following changes:
+   - Note that I had to fix the original code to get it to work, removing some random strings inserted in the python code.  I also had to change some things to work with the 8 sensors we had for our WS3000.  The original driver is [here](https://github.com/hublol/WS-3000_WeeWx).  I also deviate a little bit from the install procedure as follows:
      - use nginx instead of apache2
      - use the other python packages in step 3 above, some supersede those recommended in the ws3000 driver installation.
-     - the weewx utilities are in /etc/weewx/scripts
-     - the extensions still go into /usr/share/weewx/user
+     - the directory structure in the installation instructions may be different on your Pi, for me they are:
+         - the weewx utilities are in /usr/share/weewx
+         - the extensions go into /usr/share/weewx/user
 
-6. modify the "skins" for the 8 sensors: https://github.com/m-martini/WS-3000_WeeWx/tree/master/CurlingSkinFromSeasons
-   - the skins directory is here: /etc/weewx/skins
-   - if that's not enough, and you have to modify the python, it is here: /usr/share/weewx
+6. Modify the "skins" (the html code) to accommodate the 8 sensors: 
+   - My version is here:  https://github.com/m-martini/WS-3000_WeeWx/tree/master/CurlingSkinFromSeasons
+   - the skins directory on the Pi is here: /etc/weewx/skins
+   - read the [weewx customization guide](http://www.weewx.com/docs/customizing.htm)
    - to see your changes for longer time periods, run wee_reports to regenerate all reports
 
-7. set the RPi up to run headless on a wireless network via ssh
-   - give the Raspberry Pi a name, I used iceshed
-   - enable ssh
-      - https://www.raspberrypi.org/documentation/remote-access/ssh/README.md
-   - make sure your network credentials are known in the right place
+7. It will be handy in the long run to be able to access the Pi from a command window, such as the windows cmd, once the Pi is installed at the ice facility.  So I set my Pi up to run headless on a wireless network via ssh:
+   - give the Raspberry Pi a name, such as iceshed
+   - [enable ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md) on the Pi 
+   - make sure your network credentials are known and in the right place, here are some good docs:
       - https://www.raspberrypi.org/documentation/configuration/wireless/headless.md
       - https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
       - to prioritize networks, add `priority=1` to the set up for the preferred network in `/etc/wpa_supplicant/wpa_supplicant.conf` 
       - Note that I was unable to connect to a hidden SSID
-      - Note that once this was set up, from the internal network, I was able to get the web page by going to `http://iceshed/weewx/`
+      - Note that once this was set up, from the internal network, I was able to get the web page by going to `http://iceshed/weewx/`, and I did not have to know the IP address of the Pi.
 
-8. copy the database and reports to an external ftp directory 
-   - enable sftp to run securely in a script:
-      - set up a key pair for the remote server, copy your key there or visa versa
-      - make sure the directory structure is the same (I'm not using mkdir in my script, so I add the font and NOAA directories so recursive (-r) works)
-      - ssh-agent is necessary, and for that one need to ssh-add your keys to the agent.       At the shell prompt, run the following:
-        ```
-        eval "$(ssh-agent)" 
-        ssh-add path-to-your-key-files
-        ```
-      - and - this still prompts for a password, when ever this is a new shell (e.g. in cron, so cron will fail) 
+8. For our ice crew, the whole point of this project was to be able to see the status of the ice shed while NOT at the curling club.  So I export the database and html reports to an external ftp directory, this can be at your curling club's web server.  I wanted to do this securely and automatically, so I use sftp, which is part of ssh:
+   - enable [sftp](https://www.raspberrypi.org/documentation/remote-access/ssh/sftp.md) to run securely when in a script:
+      - set up a [key pair](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md) for the remote server, copy your key there or visa versa
+      - make sure the directory structure is as expected on the Pi and the remote server.
    - automate the process with expect and cron
       - https://stackoverflow.com/questions/4857702/how-to-provide-password-to-a-command-that-prompts-for-one-in-bash
       - https://www.raspberrypi.org/documentation/linux/usage/cron.md
-   - the database is here:  `/var/lib/weewx/` and I have been uploading it with the web pages.  It's SQLite, and you can look at it with DB browser for SQLite: https://sqlitebrowser.org/
+   - Include the database in your uploads:
+      - the database is here:  `/var/lib/weewx/` 
+      - the data base is SQLite, and you can look at it on windows with [DB browser for SQLite](https://sqlitebrowser.org/).  
 
-9.  Enable access using the console.
-    - enable serial in raspi-config
+9.  Maybe you don't have a router available to plug into or over wireless.  How can you fix something on the Pi?  Enable access using the console.
+    - enable serial in `raspi-config`
     - use a console cable (USB to RS232 converter https://www.adafruit.com/product/954) on UART0
-    - I had a very old console cable from adafruit, and it was not compatible with windows.  Worked on linux!  There for a terminal program I used gtkterm, 115200 baud, /dev/ttyUSB0, no flow control
+    - get a [terminal program](https://helpdeskgeek.com/free-tools-review/windows-7-8-10-hyperterminal/) to talk to the Pi over RS232
+    - Note that I had a very old console cable from adafruit, and it was not compatible with windows.  Worked on linux!  For a terminal program I used gtkterm, 115200 baud, /dev/ttyUSB0, no flow control
 
 10. Limit the growth of the system log - because one wants this to run unattended for a very long time.
     - use logrotate with the following added to `/etc/logrotate.conf`, add to crontab.
