@@ -5,11 +5,11 @@ These are my notes on how I got WeeWx and a third party driver adapted to monito
 Many thanks to the author(s) of the [WS3000 driver](https://github.com/hublol/WS-3000_WeeWx) and for [weewx](https://github.com/weewx/weewx).
 
 The part list:
-    - [Ambient Weather WS-3000-X5 Wireless Thermo-Hygrometer with Logging, Graphing, Alarming, Radio Controlled Clock with 5 Remote Sensors](https://www.ambientweather.com/amws3000x5.html)
-    - a [Raspberry Pi Zero W starter kit](https://www.adafruit.com/product/3411), and don't worry, you don't need to solder in the headers, the kits just gives you all you need at a nice price point.
-    - a micro SD card, 32 GB would be good, you want [speed class 10](https://www.tomshardware.com/best-picks/raspberry-pi-microsd-cards) (fast)
-    - a USB hub [with ethernet](https://www.adafruit.com/product/2992) and an ethernet cable.  One cannot always rely on wireless.
-    - a monitor with HDMI input and cable, USB keyboard and USB mouse
+* [Ambient Weather WS-3000-X5 Wireless Thermo-Hygrometer with Logging, Graphing, Alarming, Radio Controlled Clock with 5 Remote Sensors](https://www.ambientweather.com/amws3000x5.html)
+* a [Raspberry Pi Zero W starter kit](https://www.adafruit.com/product/3411), and don't worry, you don't need to solder in the headers, the kits just gives you all you need at a nice price point.
+* a micro SD card, 32 GB would be good, you want [speed class 10](https://www.tomshardware.com/best-picks/raspberry-pi-microsd-cards) (fast)
+* a USB hub [with ethernet](https://www.adafruit.com/product/2992) and an ethernet cable.  One cannot always rely on wireless.
+* a monitor with HDMI input and cable, USB keyboard and USB mouse
 
 Take the Raspberry Pi Zero W.  If you do not know linux or anything about raspberry pis, stop here and go learn.  This is a good resource:  https://www.raspberrypi.org/help/
 1. Write a microSD card with RPi OS 32 bit, which is a variant of Debian.  For this I used the 
