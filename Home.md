@@ -21,7 +21,7 @@ Take the Raspberry Pi Zero W.  If you do not know Linux or anything about Raspbe
    - `sudo apt-get update`
    - `sudo apt-get upgrade`
 
-3. Install some prerequisites with `sudo apt-get install _packages_`, where "_packages_" are:
+3. Install some prerequisites with `sudo apt-get install packages`, where "_packages_" are:
    - nginx, a low impact web server (others may prefer apache2)
    - python-config-obj, python-cheetah, python-serial, python-usb, python-pil, sqlite
    - ntp because the clock on the ws3000 is not reliable
