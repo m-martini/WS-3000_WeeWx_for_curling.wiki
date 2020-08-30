@@ -1,6 +1,6 @@
 Welcome!
 
-These are my notes on how I got WeeWx and a third party driver adapted to monitor ice shed conditions at the [Cape Cod Curling Club](https://capecodcurling.org/).  Weewx is a wonderful package that will ingest data from a variety of weather stations, prepare reports for html, upload the data to various web services and more.
+These are my notes on how I got WeeWx and a third party driver adapted to monitor ice shed conditions at the [Cape Cod Curling Club](https://capecodcurling.org/) from home.  Weewx is a wonderful package that will ingest data from a variety of weather stations, prepare reports for html, upload the data to various web services and more.
 
 Many thanks to the author(s) of the [WS3000 driver](https://github.com/hublol/WS-3000_WeeWx) and for [weewx](https://github.com/weewx/weewx).
 
@@ -77,25 +77,26 @@ Take the Raspberry Pi Zero W.  If you do not know linux or anything about raspbe
 
 10. Limit the growth of the system log - because one wants this to run unattended for a very long time.
     - use logrotate with the following added to `/etc/logrotate.conf`, add to crontab.
-```
-"/var/log/syslog" {
-    rotate 5
-    weekly
-    missingok
-    notifempty
-}
-```
+    ```
+    "/var/log/syslog" {
+        rotate 5
+        weekly
+        missingok
+        notifempty
+    }
+    ```
 
 XX. If you got this far - make a backup of your Raspberry Pi's microSD card and label it!
    - win32 disk imager (https://win32diskimager.org/) is a great tool for this and easier than dd, download at https://sourceforge.net/projects/win32diskimager/files/
    - how to:  https://www.crackedconsole.com/2019/03/17/backing-up-and-cloning-your-raspberry-pi-sd-card-in-windows/
    - for copying an SD card, yes, read only allocated partitions should be checked 
 
-11. TODO - Get rid of things on Pi that aren't needed, harden it, and reduce power
-   - bluetooth
-   - chrome
+11. My TODO wish list 
+   - Get rid of things on Pi that aren't needed to harden it, and reduce power
+     - bluetooth
+     - chrome
 
 References:
-- this thread made is possible for me to use weewx:  https://groups.google.com/g/weewx-user/c/qDe-El03C2k
+- this thread made is possible for me to use weewx on the WS3000:  https://groups.google.com/g/weewx-user/c/qDe-El03C2k
    
 
