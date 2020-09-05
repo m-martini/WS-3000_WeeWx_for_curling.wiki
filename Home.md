@@ -50,7 +50,7 @@ Take the Raspberry Pi Zero W.  If you do not know Linux or anything about Raspbe
 
 7. It will be handy in the long run to be able to access the Pi from a command window, such as the windows cmd, once the Pi is installed at the ice facility.  So I set my Pi up to run headless on a wireless network via ssh:
    - give the Raspberry Pi a name, such as iceshed
-   - [enable ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md) on the Pi 
+   - [enable ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md) on the Pi.  Another way to do this is to copy an empty file named "ssh" to the boot directory of the microSD card.
    - make sure your network credentials are known and in the right place, here are some good docs:
       - https://www.raspberrypi.org/documentation/configuration/wireless/headless.md
       - https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
@@ -91,7 +91,7 @@ XX. If you got this far - make a backup of your Raspberry Pi's microSD card and 
    - how to:  https://www.crackedconsole.com/2019/03/17/backing-up-and-cloning-your-raspberry-pi-sd-card-in-windows/
    - for copying an SD card, yes, read only allocated partitions should be checked 
 
-11. My TODO wish list 
+My TODO wish list 
    - Get rid of things on Pi that aren't needed to harden it, and reduce power
      - bluetooth
      - chrome
