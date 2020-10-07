@@ -49,7 +49,7 @@ Take the Raspberry Pi Zero W.  If you do not know Linux or anything about Raspbe
    - to see your changes for longer time periods, run wee_reports to regenerate all reports
 
 7. It will be handy in the long run to be able to access the Pi from a command window, such as the windows cmd, once the Pi is installed at the ice facility.  So I set my Pi up to run headless on a wireless network via ssh:
-   - give the Raspberry Pi a name, such as iceshed
+   - give the Raspberry Pi a name, such as iceshed, in `/etc/hostname`
    - [enable ssh](https://www.raspberrypi.org/documentation/remote-access/ssh/README.md) on the Pi.  Another way to do this is to copy an empty file named "ssh" to the boot directory of the microSD card.
    - make sure your network credentials are known and in the right place, here are some good docs:
       - https://www.raspberrypi.org/documentation/configuration/wireless/headless.md
