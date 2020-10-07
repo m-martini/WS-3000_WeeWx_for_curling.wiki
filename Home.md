@@ -23,7 +23,7 @@ Take the Raspberry Pi Zero W.  If you do not know Linux or anything about Raspbe
 
 3. Install some prerequisites with `sudo apt-get install packages`, where "_packages_" are:
    - nginx, a low impact web server (others may prefer apache2)
-   - python-config-obj, python-cheetah, python-serial, python-usb, python-pil, sqlite
+   - python-config-obj (or python-configobj?), python-cheetah, python-serial, python-usb, python-pil, sqlite
    - ntp because the clock on the ws3000 is not reliable
    - a shutdown and startup switch.  A short [breadboarding wire](https://www.adafruit.com/product/153) will work if you have a steady hand.  This is the only reason to solder something to the board.  A jumper on GPIO 5&6 (pin 1 is at the uSD card end) with do an organized shutdown if you need to.  See: https://www.sensorsiot.org/raspberry-pi-tricks/
 
