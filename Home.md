@@ -1,3 +1,5 @@
+Welcome!
+
 These are my notes on how I got WeeWx and a third party driver adapted to monitor ice shed conditions at the [Cape Cod Curling Club](https://capecodcurling.org/) from home.  Weewx is a wonderful package that will ingest data from a variety of weather stations, prepare reports for html, upload the data to various web services and more.
 
 Many thanks to the author(s) of the [WS3000 driver](https://github.com/hublol/WS-3000_WeeWx) and for [weewx](https://github.com/weewx/weewx).
