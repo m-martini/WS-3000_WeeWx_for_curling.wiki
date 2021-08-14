@@ -96,6 +96,11 @@ My TODO wish list
      - bluetooth
      - chrome
 
+My command cheatsheet:
+   - monitor the log files:  `tail -f /var/log/syslog`
+   - monitor the weewx output on the Pi directly: `http://xxx.xxx.xxx.xxx/weewx`
+
+
 References:
 - this thread made is possible for me to use weewx on the WS3000:  https://groups.google.com/g/weewx-user/c/qDe-El03C2k
    
