@@ -54,7 +54,7 @@ Take the Raspberry Pi Zero W.  If you do not know Linux or anything about Raspbe
    - make sure your network credentials are known and in the right place, here are some good docs:
       - https://www.raspberrypi.org/documentation/configuration/wireless/headless.md
       - https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
-      - to prioritize networks, add `priority=1` to the set up for the preferred network in `/etc/wpa_supplicant/wpa_supplicant.conf` 
+      - to prioritize networks, add `priority=1` to the set up for the preferred network in `/etc/wpa_supplicant/wpa_supplicant.conf`.  If there are moer than one network listed, then the preferred network should have the highest priority value.
       - Note that I was unable to connect to a hidden SSID
       - Note that once this was set up, from the internal network, I was able to get the web page by going to `http://iceshed/weewx/`, and I did not have to know the IP address of the Pi.
 
