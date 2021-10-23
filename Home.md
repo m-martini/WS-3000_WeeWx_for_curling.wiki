@@ -54,7 +54,7 @@ Take the Raspberry Pi Zero W.  If you do not know Linux or anything about Raspbe
    - make sure your network credentials are known and in the right place, here are some good docs:
       - https://www.raspberrypi.org/documentation/configuration/wireless/headless.md
       - https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md
-      - to prioritize networks, add `priority=1` to the set up for the preferred network in `/etc/wpa_supplicant/wpa_supplicant.conf`.  If there are moer than one network listed, then the preferred network should have the highest priority value.
+      - to prioritize networks, add `priority=1` to the set up for the preferred network in `/etc/wpa_supplicant/wpa_supplicant.conf`.  If there are more than one network listed, then the preferred network should have the highest priority value.
       - Note that I was unable to connect to a hidden SSID
       - Note that once this was set up, from the internal network, I was able to get the web page by going to `http://iceshed/weewx/`, and I did not have to know the IP address of the Pi.
 
@@ -74,7 +74,16 @@ Take the Raspberry Pi Zero W.  If you do not know Linux or anything about Raspbe
     - use a console cable (USB to RS232 converter https://www.adafruit.com/product/954) on UART0
     - get a [terminal program](https://helpdeskgeek.com/free-tools-review/windows-7-8-10-hyperterminal/) to talk to the Pi over RS232
     - Note that I had a very old console cable from adafruit, and it was not compatible with windows.  Worked on linux!  For a terminal program I used gtkterm, 115200 baud, /dev/ttyUSB0, no flow control
-
+    The cabling is as follows with an FTDI TTL-234X-3V3
+```
+    RPI pin                 FTDI
+    GND   6 --------------- 1 black GND
+                            2 brown CTS#
+                            3 red +5V           
+    UART0 Tx 8 ------------ 5 yellow RxD data in
+    UART0 Rx 10 ----------- 4 orange TxD data out
+                            6 green RTS#
+```
 10. Limit the growth of the system log - because one wants this to run unattended for a very long time.
     - use logrotate with the following added to `/etc/logrotate.conf`, add to crontab.
     ```
@@ -99,6 +108,7 @@ My TODO wish list
 My command cheatsheet:
    - monitor the log files:  `tail -f /var/log/syslog`
    - monitor the weewx output on the Pi directly: `http://xxx.xxx.xxx.xxx/weewx`
+   - start weewx `sudo /etc/init.d/weewx start` or also restart
 
 
 References:
