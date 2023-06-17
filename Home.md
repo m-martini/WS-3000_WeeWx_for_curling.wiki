@@ -113,5 +113,26 @@ My command cheatsheet:
 
 References:
 - this thread made is possible for me to use weewx on the WS3000:  https://groups.google.com/g/weewx-user/c/qDe-El03C2k
+- where to find things in a weewx installation cpied from here: http://www.weewx.com/docs/latest/usersguide.htm
+<html><body>
+<!--StartFragment-->
+
+Role | Symbolic name | Nominal install location
+-- | -- | --
+WeeWX root directory | WEEWX_ROOT | /
+Executables | BIN_ROOT | /usr/share/weewx/
+Configuration directory | CONFIG_ROOT | /etc/weewx/
+Skins and templates | SKIN_ROOT | /etc/weewx/skins/
+SQLite databases | SQLITE_ROOT | /var/lib/weewx/
+Web pages and images | HTML_ROOT | /var/www/html/weewx/
+Documentation | DOC_ROOT | /usr/share/doc/weewx/
+Examples | EXAMPLE_ROOT | /usr/share/doc/weewx/examples/
+User directory |   | /usr/share/weewx/user
+PID file |   | /var/run/weewx.pid
+Log file |   | /var/log/syslog
+
+<!--EndFragment-->
+</body>
+</html>
    
 
