@@ -109,7 +109,7 @@ My command cheatsheet:
    - monitor the log files:  `tail -f /var/log/syslog`
    - monitor the weewx output on the Pi directly: `http://xxx.xxx.xxx.xxx/weewx`
    - start weewx `sudo /etc/init.d/weewx start` or also restart
-
+   - to regenerate all the reports for all time `sudo wee_reports`, useful if you made some config changes
 
 References:
 - this thread made is possible for me to use weewx on the WS3000:  https://groups.google.com/g/weewx-user/c/qDe-El03C2k
